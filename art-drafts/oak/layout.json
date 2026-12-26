@@ -1,0 +1,111 @@
+{
+  "world": {
+    "width": 2000,
+    "height": 1100
+  },
+  "layers": {
+    "far": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "foreground": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    }
+  },
+  "hollow": {
+    "x": 1056,
+    "y": 474,
+    "width": 180,
+    "height": 216,
+    "glow": {
+      "x": 1140,
+      "y": 640
+    }
+  },
+  "rootFront": {
+    "x": 940,
+    "y": 620,
+    "width": 410,
+    "height": 150
+  },
+  "clues": {
+    "footprints": {
+      "x": 735,
+      "y": 742,
+      "width": 190,
+      "height": 96,
+      "center": {
+        "x": 830,
+        "y": 790
+      },
+      "tapRadius": 60,
+      "icon": "footprintsIcon"
+    },
+    "crystalChip": {
+      "x": 1370,
+      "y": 626,
+      "width": 158,
+      "height": 118,
+      "center": {
+        "x": 1449,
+        "y": 685
+      },
+      "tapRadius": 60,
+      "icon": "crystalChipIcon"
+    },
+    "berryTrail": {
+      "x": 1258,
+      "y": 588,
+      "width": 152,
+      "height": 112,
+      "center": {
+        "x": 1334,
+        "y": 644
+      },
+      "tapRadius": 60,
+      "icon": "berryTrailIcon"
+    }
+  },
+  "icons": {
+    "width": 200,
+    "height": 200
+  },
+  "standing": {
+    "mia": {
+      "x": 545,
+      "y": 715
+    },
+    "oliver": {
+      "x": 1010,
+      "y": 735
+    },
+    "oliverPeek": {
+      "x": 1140,
+      "y": 704
+    }
+  },
+  "drawOrder": [
+    "far",
+    "land",
+    "oliver (peeking)",
+    "rootFront",
+    "clues",
+    "characters (standing)",
+    "foreground"
+  ],
+  "sun": {
+    "x": 1660,
+    "y": 170
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "world": {
+    "width": 2000,
+    "height": 1100
+  },
+  "layers": {
+    "far": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "light": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "foreground": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    }
+  },
+  "crystal": {
+    "x": 1080,
+    "y": 400,
+    "width": 180,
+    "height": 240,
+    "center": {
+      "x": 1170,
+      "y": 520
+    },
+    "foot": {
+      "x": 1170,
+      "y": 640
+    },
+    "tapRadius": 120
+  },
+  "crystalBig": {
+    "width": 400,
+    "height": 400
+  },
+  "lightSource": {
+    "x": 1170,
+    "y": 530,
+    "colors": [
+      "#ffe9b4",
+      "#a8d3ee"
+    ]
+  },
+  "daylight": {
+    "x": 285,
+    "y": 480,
+    "radiusX": 104,
+    "radiusY": 205
+  },
+  "stand": {
+    "x": 1170,
+    "top": 640,
+    "foot": 742,
+    "width": 220
+  },
+  "nest": {
+    "x": 1520,
+    "y": 700,
+    "width": 250,
+    "top": 655,
+    "foot": 766,
+    "inside": {
+      "x": 1520,
+      "y": 706
+    }
+  },
+  "standing": {
+    "mia": {
+      "x": 545,
+      "y": 715
+    },
+    "oliver": {
+      "x": 700,
+      "y": 735
+    },
+    "pip": {
+      "x": 1330,
+      "y": 745
+    }
+  },
+  "drawOrder": [
+    "far",
+    "land",
+    "crystal",
+    "characters",
+    "light",
+    "foreground"
+  ]
+}

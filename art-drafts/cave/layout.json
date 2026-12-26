@@ -1,0 +1,115 @@
+{
+  "world": {
+    "width": 2000,
+    "height": 1100
+  },
+  "layers": {
+    "far": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    },
+    "foreground": {
+      "x": 0,
+      "y": 0,
+      "width": 2000,
+      "height": 1100
+    }
+  },
+  "door": {
+    "x": 885,
+    "y": 258,
+    "width": 460,
+    "height": 460,
+    "center": {
+      "x": 1115,
+      "y": 488
+    },
+    "radius": 212,
+    "rollsTo": {
+      "x": 1500,
+      "y": 488
+    },
+    "turn": 1.816
+  },
+  "doorShadow": {
+    "x": 855,
+    "y": 228,
+    "width": 520,
+    "height": 520
+  },
+  "sockets": {
+    "circle": {
+      "center": {
+        "x": 995,
+        "y": 490
+      },
+      "shape": "shapeCircle",
+      "placed": {
+        "x": 931,
+        "y": 426,
+        "width": 128,
+        "height": 128
+      },
+      "tapRadius": 60
+    },
+    "square": {
+      "center": {
+        "x": 1115,
+        "y": 490
+      },
+      "shape": "shapeSquare",
+      "placed": {
+        "x": 1051,
+        "y": 426,
+        "width": 128,
+        "height": 128
+      },
+      "tapRadius": 60
+    },
+    "star": {
+      "center": {
+        "x": 1235,
+        "y": 490
+      },
+      "shape": "shapeStar",
+      "placed": {
+        "x": 1171,
+        "y": 426,
+        "width": 128,
+        "height": 128
+      },
+      "tapRadius": 60
+    }
+  },
+  "caveGlow": {
+    "x": 1128,
+    "y": 560,
+    "radius": 190
+  },
+  "standing": {
+    "mia": {
+      "x": 545,
+      "y": 715
+    },
+    "oliver": {
+      "x": 672,
+      "y": 735
+    }
+  },
+  "tray": {
+    "x": 1000,
+    "y": 850
+  },
+  "sun": {
+    "x": 1660,
+    "y": 170
+  }
+}
