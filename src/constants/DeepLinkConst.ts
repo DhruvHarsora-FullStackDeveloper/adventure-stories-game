@@ -1,25 +1,25 @@
 export const domain: string = "demoproject.page.link";
 
-export const bundleId: string = "com.dateam.demoproject";
+export const bundleId: string = "com.dateam.talehop";
 
-export const scheme: string = "demoproject://";
+export const scheme: string = "talehop://";
 
 export const deepLinkPrefixes = [
-  "demoproject://",
+  "talehop://",
   `${domain}//`,
   `https://${domain}`,
 ];
 
 export enum DeepLink {
-  // demoproject://magic_link&lang=en&tenantId=austin-electrical-qqm76
+  // talehop://magic_link&lang=en&tenantId=austin-electrical-qqm76
   MagicLink = "magic_link",
-  // demoproject://forgot_password&lang=en&tenantId=austin-electrical-qqm76
+  // talehop://forgot_password&lang=en&tenantId=austin-electrical-qqm76
   ForgotPassword = "forgot_password",
-  // demoproject://?toastMessage=<message content>
+  // talehop://?toastMessage=<message content>
   ToastMessage = "toastMessage",
-  // demoproject://?signin
+  // talehop://?signin
   SignIn = "signin",
-  // demoproject://?details
+  // talehop://?details
   Details = "details",
 }
 

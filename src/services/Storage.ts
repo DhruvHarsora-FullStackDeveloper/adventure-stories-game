@@ -16,8 +16,8 @@ import type { Storage } from 'redux-persist';
  * data.
  */
 export const storage = createMMKV({
-  id: globalMetrics.isWeb ? 'mmkv.default' : 'DemoProject-storage',
-  encryptionKey: globalMetrics.isWeb ? undefined : 'DemoProject'
+  id: globalMetrics.isWeb ? 'mmkv.default' : 'talehop-storage',
+  encryptionKey: globalMetrics.isWeb ? undefined : 'Talehop'
 });
 
 /**

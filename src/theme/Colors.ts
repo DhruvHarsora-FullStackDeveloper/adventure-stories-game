@@ -22,7 +22,41 @@ type Keys =
   | 'lightSteelBlue'
   | 'borderGray'
   | 'charcoalTranslucent'
-  | 'onBrand';
+  | 'onBrand'
+  | 'storyBackdrop'
+  | 'storyCream'
+  | 'storySand'
+  | 'storyInk'
+  | 'storyShade'
+  | 'speakerNarrator'
+  | 'speakerMia'
+  | 'speakerOliver'
+  | 'speakerTilly'
+  | 'medal'
+  | 'medalOutline'
+  | 'medalQuestion'
+  | 'glowCore'
+  | 'glowMiddle'
+  | 'glowEdge'
+  | 'flickerCore'
+  | 'flickerMiddle'
+  | 'flickerEdge'
+  | 'moteCore'
+  | 'moteEdge'
+  | 'ripple'
+  | 'rippleSoft'
+  | 'groundShadow'
+  | 'groundShadowEdge'
+  | 'clueCircle'
+  | 'clueSquare'
+  | 'clueStar'
+  | 'shineCore'
+  | 'shineEdge'
+  | 'storyVeil'
+  | 'speakerPip'
+  | 'speakerTwinkle'
+  | 'speakerOwl'
+  | 'storyDanger';
 
 // Define common keys for colors
 type CommonKeys = 'white' | 'black' | 'transparentBlack' | 'transparentWhite';
@@ -48,7 +82,42 @@ const themeColors: Record<Keys, string> = {
   shuttleGray: '#646774',
   lightSteelBlue: '#D9E3EF',
   borderGray: '#EAE7EE',
-  charcoalTranslucent: '#33333325'
+  charcoalTranslucent: '#33333325',
+  // Story scenes: a painted picture looks the same in light and dark mode
+  storyBackdrop: '#2D5948',
+  storyCream: '#FFFAF0',
+  storySand: '#ECD9B0',
+  storyInk: '#33402A',
+  storyShade: '#182C229E',
+  speakerNarrator: '#8A6237',
+  speakerMia: '#E3A62F',
+  speakerOliver: '#3F7F86',
+  speakerTilly: '#6F9A4C',
+  medal: '#DCEBDC',
+  medalOutline: '#C3B48F',
+  medalQuestion: '#B5A57D',
+  glowCore: '#FFF2A8EE',
+  glowMiddle: '#FFE07AA8',
+  glowEdge: '#FFD86000',
+  flickerCore: '#FFF4B0',
+  flickerMiddle: '#FFE27A88',
+  flickerEdge: '#FFE27A00',
+  moteCore: '#FFFBDC',
+  moteEdge: '#FFF0A800',
+  ripple: '#E9F6EA',
+  rippleSoft: '#E9F6EA88',
+  groundShadow: '#1D3320AA',
+  groundShadowEdge: '#1D332000',
+  clueCircle: '#4A78B8',
+  clueSquare: '#CF5A6C',
+  clueStar: '#E0A021',
+  shineCore: '#CFF2FFCC',
+  shineEdge: '#9FDDFF00',
+  storyVeil: '#1F3A2E',
+  speakerPip: '#A8683C',
+  speakerTwinkle: '#F0B52E',
+  speakerOwl: '#7A5AA6',
+  storyDanger: '#B4453C'
 };
 
 // Define common colors with corresponding color values
@@ -60,7 +129,7 @@ const commonColors: Record<CommonKeys, string> = {
 };
 
 // Define ThemeColors as a combination of theme colors and common colors
-type ThemeColors = Record<Keys, string> & Record<CommonKeys, string>;
+export type ThemeColors = Record<Keys, string> & Record<CommonKeys, string>;
 
 /**
  * A light theme object.

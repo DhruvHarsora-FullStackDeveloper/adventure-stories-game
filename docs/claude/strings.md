@@ -41,7 +41,7 @@ export const Strings = {
 {
   "home": {
     "title": "Home Screen",
-    "welcome": "Welcome to DemoProject",
+    "welcome": "Welcome to Talehop",
     "details": "View Details"
   },
   "auth": {

@@ -12,7 +12,7 @@ if (__DEV__) {
 // https://github.com/infinitered/reactotron for more options!
 //
 const reactotron = Reactotron.configure({
-  name: 'DemoProject',
+  name: 'Talehop',
   host: packagerHostname
 })
   .useReactNative()

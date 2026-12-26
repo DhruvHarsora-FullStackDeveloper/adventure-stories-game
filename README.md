@@ -1,14 +1,14 @@
-# DemoProject
+# Talehop
 
-Project Name: DemoProject
+Project Name: Talehop
 
-Bundle Id / Package Name: com.dateam.demoproject
+Bundle Id / Package Name: com.dateam.talehop
 
 ---
 
 ## Project Desctiption
 
-A DemoProject boilerplate to kickstart your project with some commonly used setups, components, navigation and screens.
+Talehop is an offline, ad-free story game for children aged 4–6. They hop from world to world, solve small puzzles and collect badges.
 
 ## Prerequisites
 
@@ -86,6 +86,21 @@ A DemoProject boilerplate to kickstart your project with some commonly used setu
 
 ## How to generate build
 
+### On Expo's servers (EAS), Android only
+
+| Command | Makes | For |
+| --- | --- | --- |
+| `yarn eas:preview` | APK | Testing: open the link of the finished build on a phone and install it |
+| `yarn eas:production` | AAB | Uploading to Google Play |
+
+- The workflows are in `.eas/workflows/`, the build settings in `eas.json`.
+- The preview app has its own ID, so it can be installed next to the store app.
+- EAS keeps the signing keys and counts up the version code of the production build.
+- `.easignore` replaces `.gitignore` for the upload: add new ignored files to both.
+- Set `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_SENTRY_URL` on expo.dev (project, environment variables) if they are needed. `.env` files are not uploaded.
+
+### On your own computer
+
 - To generate a preview release build for your React Native project, follow these steps based on your platform:
   - For Android
     - i.e. Preview release build
@@ -150,3 +165,35 @@ List all dependencies from the package.json file along with their usage. This li
 ## Following accounts are used for the mentioned platform
 
 _Mention all the accounts used for various development and deployement platforms. Just email/username should be mentioned but never a password. Make sure this information stays in a private repository. If your repository is public, do not share this kind of private information via readme. Provide another private source. Like a private file on our zoho or a file in Microsoft Teams._
+
+## The game
+
+The app opens on the start screen (`src/modules/story-map`), which leads to the three stories, the badge screen (`src/modules/badges`) and the parent corner. It works offline and needs no account; the sign in and home screens of the template are still there but nothing leads to them.
+
+- `src/stories/magical-forest/LostCrystalStory.ts`, `LittleStarStory.ts`, `SurprisePartyStory.ts` - one whole story each, as data: scenes, lines, routes, camera shots, choices, puzzles and badges
+- `src/stories/magical-forest/Places.ts` - where things stand in every scene
+- `src/stories/magical-forest/MagicalForest.ts` - the list of stories, each joined to its words, pictures and sounds
+- `src/modules/story-player` - plays any story written this way: `story/` runs it, `stage/` moves it, `audio/` speaks it, `components/` draws it
+- `src/components/how-to-play` - the spoken How to play guide, opened from the start screen and the pause menu
+- `src/redux/story` - progress and settings, saved on the device
+- `src/modules/parents` - settings behind a question for grown-ups
+
+### Voices
+
+**The voices are placeholders** made with macOS text to speech and must not be shipped. The words are in `src/translations/en.json` under `lostCrystalLines`, `littleStarLines` and `surprisePartyLines`, and those of the How to play guide under `howToPlay` (recordings in `src/assets/howToPlay`). To use real recordings, replace the `.m4a` files of the same names in `src/assets/magicalForest/audio/<story>`, then refresh the mouth movement (needs ffmpeg):
+
+```bash
+node scripts/build-audio.mjs --levels-only
+```
+
+### Pictures
+
+Each script in `scripts/art` paints one place into `art-drafts`, for example `node scripts/art/oak.mjs`. Then bring the results into the app and redraw the small pictures:
+
+```bash
+node scripts/collect-art.mjs
+```
+
+```bash
+node scripts/art/icons.mjs
+```

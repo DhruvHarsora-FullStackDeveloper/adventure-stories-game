@@ -1,0 +1,14 @@
+# The store version: one AAB to upload to Google Play. It cannot be installed directly on a phone.
+# Start it with: yarn eas:production
+name: Android production (AAB)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_aab:
+    name: Build the AAB
+    type: build
+    params:
+      platform: android
+      profile: production

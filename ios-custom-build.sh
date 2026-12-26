@@ -32,7 +32,7 @@ if [[ "$ENVIRONMENT" == "Production" ]]; then
 fi
 
 # Define project and scheme names dynamically
-PROJECT_BASE_NAME="demoproject" # Base project name or App name
+PROJECT_BASE_NAME="Talehop" # Base project name or App name
 PROJECT_NAME="${PROJECT_BASE_NAME}${ENVIRONMENT}"
 SCHEME_NAME="${PROJECT_BASE_NAME}${ENVIRONMENT}"
 

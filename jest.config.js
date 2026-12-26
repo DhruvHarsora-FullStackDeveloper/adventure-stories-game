@@ -26,7 +26,7 @@ module.exports = {
   },
   moduleNameMapper: {
     //If you mock any of the library in jest/mock for your project need to add that mocked file path so jest will refer that path while we run the testcase
-    '\\.(jpg|jpeg|png|gif|svg|ttf|woff|woff2)$': '<rootDir>/jest/__mock__/ImageMock.js',
+    '\\.(jpg|jpeg|png|gif|svg|webp|m4a|ttf|woff|woff2)$': '<rootDir>/jest/__mock__/ImageMock.js',
     'expo-localization': '<rootDir>/jest/__mock__/expo-localization.ts',
     'expo-constants': '<rootDir>/jest/__mock__/expo-constants.ts',
     'reactotron-react-native': '<rootDir>/jest/__mock__/reactotron-react-native.ts'

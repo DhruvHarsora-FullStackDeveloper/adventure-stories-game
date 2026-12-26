@@ -35,11 +35,20 @@ LogBox.ignoreLogs([
   "[react-native-gesture-handler] Seems like you're using an old API with gesture components"
 ]);
 
+/** Small hands should not find system bars or swipe out of a story by accident. */
+const FULL_SCREEN = {
+  animation: 'fade',
+  autoHideHomeIndicator: true,
+  gestureEnabled: false,
+  navigationBarHidden: true,
+  statusBarHidden: true
+} as const;
+
 /**
  * The RootNavigator Component
  * Defines the main navigation structure of the app with authentication guards.
  * Utilizes Stack.Protected to conditionally render protected and public route groups
- * based on the user's authentication state.
+ * based on the user's authentication state. Stories need no account, so they sit outside the guards.
  * @returns {React.ReactElement} The guarded Stack navigator.
  */
 const RootNavigator: FC = (): React.ReactElement => {
@@ -47,7 +56,10 @@ const RootNavigator: FC = (): React.ReactElement => {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
+      <Stack.Screen name="index" options={FULL_SCREEN} />
+      <Stack.Screen name="story" options={FULL_SCREEN} />
+      <Stack.Screen name="badges" options={FULL_SCREEN} />
+      <Stack.Screen name="parents" options={FULL_SCREEN} />
       <Stack.Protected guard={isLoggedIn}>
         <Stack.Screen name="(protected)" />
       </Stack.Protected>

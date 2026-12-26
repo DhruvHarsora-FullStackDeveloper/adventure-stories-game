@@ -1,0 +1,14 @@
+# The test version: one APK that installs directly on an Android phone.
+# Start it with: yarn eas:preview
+name: Android preview (APK)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_apk:
+    name: Build the APK
+    type: build
+    params:
+      platform: android
+      profile: preview

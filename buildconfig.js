@@ -3,19 +3,19 @@ export const getEnvironmentConfig = (environment) => {
   switch (environment) {
     case "development":
       return {
-        appName: "demoproject-dev",
-        bundleIdentifier: "com.dateam.demoproject.dev",
+        appName: "Talehop Dev",
+        bundleIdentifier: "com.dateam.talehop.dev",
       };
     case "preview":
       return {
-        appName: "demoproject-preview",
-        bundleIdentifier: "com.dateam.demoproject.preview",
+        appName: "Talehop Preview",
+        bundleIdentifier: "com.dateam.talehop.preview",
       };
     case "production":
     default:
       return {
-        appName: "demoproject",
-        bundleIdentifier: "com.dateam.demoproject",
+        appName: "Talehop",
+        bundleIdentifier: "com.dateam.talehop",
       };
   }
 };

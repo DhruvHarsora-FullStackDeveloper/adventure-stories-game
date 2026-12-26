@@ -1,16 +1,14 @@
-import { Redirect, SplashScreen } from 'expo-router';
+import { SplashScreen } from 'expo-router';
 import React, { useEffect } from 'react';
-import { ROUTES } from '../constants';
-import { AuthSelectors, useAppSelector } from '../redux';
+import { StoryMapScreen } from '@modules';
+
 /**
  * The App Component
- * Auth-aware router gate that redirects users based on login state:
- * - Authenticated users → redirected to `/home` (protected tab).
- * - Unauthenticated users → redirected to `/signin` (public auth flow).
- * @returns {React.ReactElement} A Redirect component to the appropriate entry screen.
+ * Opens the start screen. Children play offline and without an account, so the sign in flow
+ * (`ROUTES.SignIn`) and the home tabs (`ROUTES.Home`) are not part of the way in.
+ * @returns {React.ReactElement} The start screen.
  */
 export default function App(): React.ReactElement {
-  const isLoggedIn = useAppSelector(AuthSelectors.getIsLoggedIn);
   /**
    * Hide the splash screen once the component mounts.
    * Ensures the splash screen remains visible until the app is ready to render,
@@ -20,9 +18,5 @@ export default function App(): React.ReactElement {
     SplashScreen.hideAsync();
   }, []);
 
-  if (isLoggedIn) {
-    return <Redirect href={ROUTES.Home} />;
-  }
-
-  return <Redirect href={ROUTES.SignIn} />;
+  return <StoryMapScreen />;
 }

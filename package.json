@@ -1,5 +1,5 @@
 {
-  "name": "demoProject",
+  "name": "talehop",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
@@ -16,9 +16,11 @@
     "build:android": "export NODE_ENV=production && sleep 2 && npx expo prebuild --platform android --clean && cd android && ./gradlew assembleRelease && cd ..",
     "build:android:dev": "export NODE_ENV=development && sleep 2 && npx expo prebuild --platform android --clean && cd android && ./gradlew assembleRelease && cd ..",
     "build:android:preview": "export NODE_ENV=preview && sleep 2 && npx expo prebuild --platform android --clean && cd android && ./gradlew assembleRelease && cd ..",
-    "build:ios:dev": "export NODE_ENV=development && sleep 2 && npx expo prebuild --platform ios --clean --no-install && sh ./ios-custom-build.sh dev",
-    "build:ios:preview": "export NODE_ENV=preview && sleep 2 && npx expo prebuild --platform ios --clean --no-install && sh ./ios-custom-build.sh preview",
+    "build:ios:dev": "export NODE_ENV=development && sleep 2 && npx expo prebuild --platform ios --clean --no-install && sh ./ios-custom-build.sh Dev",
+    "build:ios:preview": "export NODE_ENV=preview && sleep 2 && npx expo prebuild --platform ios --clean --no-install && sh ./ios-custom-build.sh Preview",
     "build:ios": "export NODE_ENV=production && sleep 2 && npx expo prebuild --platform ios --clean --no-install && sh ./ios-custom-build.sh Production",
+    "eas:preview": "eas workflow:run .eas/workflows/android-preview.yml",
+    "eas:production": "eas workflow:run .eas/workflows/android-production.yml",
     "prebuild:dev": "NODE_ENV=development expo prebuild",
     "prebuild:preview": "NODE_ENV=preview npx expo prebuild",
     "prebuild:prod": " NODE_ENV=production npx expo prebuild",
@@ -72,10 +74,12 @@
     "@reduxjs/toolkit": "2.11.2",
     "@sentry/cli": "3.3.3",
     "@sentry/react-native": "~8.28.1",
+    "@shopify/react-native-skia": "2.14.0",
     "apisauce": "3.2.2",
     "axios": "1.13.6",
     "expo": "~58.1.4",
     "expo-asset": "~58.0.21",
+    "expo-audio": "~58.0.12",
     "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -95,8 +99,10 @@
     "react-native-mmkv": "4.3.2",
     "react-native-nitro-modules": "0.36.5",
     "react-native-permissions": "5.6.1",
+    "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
+    "react-native-worklets": "0.13.3",
     "react-redux": "9.2.0",
     "redux-persist": "6.0.0",
     "yup": "1.7.1"
@@ -131,6 +137,7 @@
     "react-test-renderer": "19.2.3",
     "reactotron-react-native": "5.1.18",
     "reactotron-redux": "3.2.1",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   },
   "resolutions": {

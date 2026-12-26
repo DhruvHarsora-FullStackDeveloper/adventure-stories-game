@@ -4,6 +4,7 @@ import { getReactotronEnhancer } from '../configs/Reactotron';
 import { AppEnvConst } from '../constants';
 import { reduxStorage } from '../services';
 import { AuthReducer } from './auth';
+import { StoryReducer } from './story';
 
 /**
  * The Configuring persistConfig object for ReduxStorage.
@@ -15,11 +16,11 @@ import { AuthReducer } from './auth';
  * @property {string[]} blacklist - The list of reducers to not persist.
  */
 const persistConfig = {
-  key: '@DemoProjectToolkitCachePersist',
+  key: '@TalehopCachePersist',
   version: 1,
   storage: reduxStorage,
-  // ponytail: nothing persisted — auth starts from MMKV `userLoginData` (see AuthInitial getStartupState).
-  whitelist: [] as string[], // Whitelist (Save Specific Reducers)
+  // Auth is not persisted: it starts from MMKV `userLoginData` (see AuthInitial getStartupState).
+  whitelist: ['story'], // Whitelist (Save Specific Reducers)
   blacklist: ['nav', 'navigation'] // Blacklist (Don't Save Specific Reducers)
 };
 
@@ -28,7 +29,8 @@ const persistConfig = {
  * @returns {Object} The new reducers of the application.
  */
 const rootReducer = combineReducers({
-  auth: AuthReducer
+  auth: AuthReducer,
+  story: StoryReducer
 });
 
 /**

@@ -2,23 +2,26 @@ import { defineProGuardRules, getEnvironmentConfig } from './buildconfig';
 
 /* eslint-disable require-jsdoc */
 const defineConfig = ({ config }) => {
-  let APP_ENV = process.env.NODE_ENV;
+  // Expo CLI replaces unknown NODE_ENV values such as "preview", so our own setting goes first.
+  const APP_ENV = process.env.EXPO_PUBLIC_ENVIRONMENT ?? process.env.NODE_ENV;
 
   const { appName, bundleIdentifier } = getEnvironmentConfig(APP_ENV);
 
   return {
     ...config,
     name: appName,
-    slug: 'DemoProject',
+    owner: 'dhruv-harsora',
+    slug: 'talehop',
     version: '1.0.0',
-    orientation: 'portrait',
-    icon: './src/assets/icons/appIcon.png',
-    scheme: 'demoproject',
+    orientation: 'landscape',
+    icon: './src/assets/appIcon/icon.png',
+    scheme: 'talehop',
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
     splash: {
-      image: './src/assets/images/splashScreen.png',
-      resizeMode: 'contain'
+      image: './src/assets/appIcon/splash.png',
+      resizeMode: 'contain',
+      backgroundColor: '#2D5948'
     },
     ios: {
       bundleIdentifier: bundleIdentifier,
@@ -28,8 +31,8 @@ const defineConfig = ({ config }) => {
     },
     android: {
       adaptiveIcon: {
-        foregroundImage: './src/assets/icons/adaptiveIcon.png',
-        backgroundColor: '#ffffff'
+        foregroundImage: './src/assets/appIcon/androidForeground.png',
+        backgroundImage: './src/assets/appIcon/androidBackground.png'
       },
       package: bundleIdentifier,
       permissions: ['CAMERA'],
@@ -38,7 +41,7 @@ const defineConfig = ({ config }) => {
           action: 'VIEW',
           data: [
             {
-              scheme: 'demoproject'
+              scheme: 'talehop'
             }
           ],
           category: ['BROWSABLE', 'DEFAULT']
@@ -52,13 +55,20 @@ const defineConfig = ({ config }) => {
     plugins: [
       'expo-localization',
       'expo-asset',
-      'expo-font',
+      ['expo-font', { fonts: ['./src/assets/fonts/Andika-Bold.ttf'] }],
+      [
+        'expo-audio',
+        {
+          microphonePermission: false,
+          recordAudioAndroid: false,
+          enableBackgroundPlayback: false
+        }
+      ],
       'expo-router',
       [
         'expo-build-properties',
         {
           android: {
-            minSdkVersion: 30,
             enableProguardInReleaseBuilds: true,
             extraProguardRules: defineProGuardRules(bundleIdentifier)
           },
@@ -78,8 +88,13 @@ const defineConfig = ({ config }) => {
     experiments: {
       typedRoutes: true
     },
+    // Only what AppEnvConst reads. Never spread process.env here: it would copy every secret of the
+    // build computer into the app.
     extra: {
-      ...process.env
+      EXPO_PUBLIC_ENVIRONMENT: process.env.EXPO_PUBLIC_ENVIRONMENT,
+      EXPO_PUBLIC_SENTRY_URL: process.env.EXPO_PUBLIC_SENTRY_URL,
+      EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL,
+      eas: { projectId: 'c2e2ba4a-282e-4fcd-a737-803afbe66bfe' }
     }
   };
 };

@@ -100,6 +100,9 @@ function modifyGradleFiles(projectRoot, config) {
  * @returns {Object} - The modified config object.
  */
 const withCustomSigning = (config) => {
+  // EAS signs with the key kept in the Expo account, so it needs no credentials.json.
+  if (process.env.EAS_BUILD === "true") return config;
+
   return withDangerousMod(config, [
     "android",
     async (config) => {

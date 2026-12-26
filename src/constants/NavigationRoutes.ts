@@ -6,5 +6,9 @@ export enum ROUTES {
   Profile = '/profile',
   Details = '/details',
   SignIn = '/signin',
-  SignUp = '/signup'
+  SignUp = '/signup',
+  StoryMap = '/',
+  Story = '/story',
+  Badges = '/badges',
+  Parents = '/parents'
 }

@@ -57,7 +57,7 @@ function convertUrlToDeepLink(
         DeepLink.MagicLink
       )
     ) {
-      return `demoproject://auth/signIn/${encodeURIComponent(url)}/${containRoutesParams?.newParams?.tenantId}/${containRoutesParams?.newParams?.email}`;
+      return `talehop://auth/signIn/${encodeURIComponent(url)}/${containRoutesParams?.newParams?.tenantId}/${containRoutesParams?.newParams?.email}`;
     } else if (
       isDeepLinkType(
         containRoutesParams?.routeName,
@@ -65,7 +65,7 @@ function convertUrlToDeepLink(
         DeepLink.ForgotPassword
       )
     ) {
-      return `demoproject://auth/createNewPassword/${containRoutesParams?.newParams?.oobCode}/${containRoutesParams?.newParams?.tenantId}/${containRoutesParams?.newParams?.email}`;
+      return `talehop://auth/createNewPassword/${containRoutesParams?.newParams?.oobCode}/${containRoutesParams?.newParams?.tenantId}/${containRoutesParams?.newParams?.email}`;
     }
   } else {
     // Note: Basic deep link patterns Change as per project requirement

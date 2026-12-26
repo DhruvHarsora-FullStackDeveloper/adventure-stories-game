@@ -1,4 +1,4 @@
-# DemoProject — Claude Context
+# Talehop — Claude Context
 
 Expo SDK 58 (React Native 0.88.2) / TypeScript project using **Redux Toolkit + async thunks** for state management, React Navigation v6, apisauce, and a theme-based dark/light styling system.
 
